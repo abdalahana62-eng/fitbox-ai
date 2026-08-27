@@ -1,13 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Zap, Utensils, Dumbbell, Camera, BarChart3, Settings, Menu, X } from 'lucide-react';
+import { Zap, Utensils, Dumbbell, Camera, BarChart3, Settings as SettingsIcon, Menu, X, LogOut } from 'lucide-react';
 import { Dashboard } from '@/components/Dashboard';
 import { Nutrition } from '@/components/Nutrition';
 import { Workouts } from '@/components/Workouts';
 import { Scan } from '@/components/Scan';
 import { Progress } from '@/components/Progress';
-import { Settings } from '@/components/Settings';
+import { Settings as SettingsPage } from '@/components/Settings';
 import { Onboarding } from '@/components/Onboarding';
 import { useOnboarding } from '@/hooks';
 
@@ -37,7 +37,7 @@ export default function Home() {
         {activeTab === 'workouts' && <Workouts />}
         {activeTab === 'scan' && <Scan />}
         {activeTab === 'progress' && <Progress />}
-        {activeTab === 'settings' && <Settings />}
+        {activeTab === 'settings' && <SettingsPage />}
       </main>
 
       {/* Bottom Navigation - Mobile */}
@@ -63,7 +63,7 @@ export default function Home() {
               activeTab === 'settings' ? 'text-neon' : 'text-neutral-500 hover:text-white'
             }`}
           >
-            <Settings className="w-6 h-6" />
+            <SettingsIcon className="w-6 h-6" />
             <span className="text-xs font-medium">Settings</span>
           </button>
         </div>
@@ -81,7 +81,7 @@ export default function Home() {
             </div>
             <div className="space-y-3">
               <button onClick={() => { setActiveTab('settings'); setShowMenu(false); }} className="w-full flex items-center gap-3 p-4 bg-dark-100/50 rounded-xl text-left">
-                <Settings className="w-6 h-6 text-neon" />
+                <SettingsIcon className="w-6 h-6 text-neon" />
                 <span className="font-medium text-white">Settings</span>
               </button>
               <button onClick={() => { setShowMenu(false); }} className="w-full flex items-center gap-3 p-4 bg-dark-100/50 rounded-xl text-left text-red-400">
