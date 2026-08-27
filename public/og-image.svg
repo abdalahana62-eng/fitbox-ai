@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A0A0A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0D0D0D;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00FF88;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00CC6A;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="textGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Pattern -->
+  <g opacity="0.03">
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="url(#neonGrad)" stroke-width="0.5"/>
+    </pattern>
+    <rect width="1200" height="630" fill="url(#grid)"/>
+  </g>
+  
+  <!-- Decorative Elements -->
+  <circle cx="100" cy="100" r="200" fill="url(#neonGrad)" opacity="0.05" filter="url(#glow)"/>
+  <circle cx="1100" cy="530" r="300" fill="url(#neonGrad)" opacity="0.03" filter="url(#glow)"/>
+  
+  <!-- Main Content -->
+  <g transform="translate(600, 315)">
+    <!-- Logo -->
+    <g filter="url(#glow)" transform="translate(-180, -120)">
+      <rect x="0" y="0" width="120" height="120" rx="24" fill="none" stroke="url(#neonGrad)" stroke-width="4"/>
+      <path d="M60 20 L45 60 L55 60 L45 100 M60 20 L75 60 L65 60 L75 100 M60 20 L50 35 L70 35 L55 70 M60 20 L70 35 L50 35 L65 70" 
+            fill="none" stroke="url(#neonGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    
+    <!-- Title -->
+    <text x="0" y="-20" text-anchor="middle" font-family="Montserrat, Cairo, sans-serif" 
+          font-size="64" font-weight="900" fill="white" filter="url(#textGlow)">
+      FitBox AI
+    </text>
+    
+    <!-- Subtitle -->
+    <text x="0" y="40" text-anchor="middle" font-family="Cairo, Montserrat, sans-serif" 
+          font-size="28" font-weight="500" fill="url(#neonGrad)" filter="url(#textGlow)">
+      Your Personal AI Fitness Trainer
+    </text>
+    
+    <!-- Tagline -->
+    <text x="0" y="100" text-anchor="middle" font-family="Cairo, Montserrat, sans-serif" 
+          font-size="22" font-weight="400" fill="#888" opacity="0.9">
+      Personalized Nutrition • Smart Workouts • AI Food Scanner
+    </text>
+    
+    <!-- Feature Pills -->
+    <g transform="translate(0, 160)">
+      <g transform="translate(-180, 0)">
+        <rect x="0" y="0" width="160" height="50" rx="25" fill="#1A1A1A" stroke="#00FF88" stroke-width="2" opacity="0.8"/>
+        <text x="80" y="33" text-anchor="middle" font-family="Cairo, Montserrat, sans-serif" 
+              font-size="16" font-weight="600" fill="#00FF88">
+          ✓ Calorie Calculator
+        </text>
+      </g>
+      <g transform="translate(20, 0)">
+        <rect x="0" y="0" width="160" height="50" rx="25" fill="#1A1A1A" stroke="#00FF88" stroke-width="2" opacity="0.8"/>
+        <text x="80" y="33" text-anchor="middle" font-family="Cairo, Montserrat, sans-serif" 
+              font-size="16" font-weight="600" fill="#00FF88">
+          ✓ Smart Workouts
+        </text>
+      </g>
+      <g transform="translate(220, 0)">
+        <rect x="0" y="0" width="160" height="50" rx="25" fill="#1A1A1A" stroke="#00FF88" stroke-width="2" opacity="0.8"/>
+        <text x="80" y="33" text-anchor="middle" font-family="Cairo, Montserrat, sans-serif" 
+              font-size="16" font-weight="600" fill="#00FF88">
+          ✓ AI Food Scanner
+        </text>
+      </g>
+      <g transform="translate(420, 0)">
+        <rect x="0" y="0" width="160" height="50" rx="25" fill="#1A1A1A" stroke="#00FF88" stroke-width="2" opacity="0.8"/>
+        <text x="80" y="33" text-anchor="middle" font-family="Cairo, Montserrat, sans-serif" 
+              font-size="16" font-weight="600" fill="#00FF88">
+          ✓ Bilingual EN/AR
+        </text>
+      </g>
+    </g>
+    
+    <!-- CTA -->
+    <g transform="translate(0, 260)">
+      <rect x="-140" y="0" width="280" height="60" rx="30" fill="url(#neonGrad)" filter="url(#glow)"/>
+      <text x="0" y="40" text-anchor="middle" font-family="Montserrat, Cairo, sans-serif" 
+            font-size="24" font-weight="800" fill="#0A0A0A">
+        Get Started Free
+      </text>
+    </g>
+    
+    <!-- Badges -->
+    <g transform="translate(0, 350)">
+      <text x="-200" y="0" text-anchor="end" font-family="Cairo, Montserrat, sans-serif" 
+            font-size="14" fill="#666">PWA Ready • Works Offline • Installable</text>
+      <text x="200" y="0" text-anchor="start" font-family="Cairo, Montserrat, sans-serif" 
+            font-size="14" fill="#666">EN / AR • Dark Mode • AI Powered</text>
+    </g>
+  </g>
+  
+  <!-- Corner Accents -->
+  <g opacity="0.1" filter="url(#glow)">
+    <path d="M0,100 L0,0 L100,0" stroke="url(#neonGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M1200,100 L1200,0 L1100,0" stroke="url(#neonGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M0,530 L0,630 L100,630" stroke="url(#neonGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M1200,530 L1200,630 L1100,630" stroke="url(#neonGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
