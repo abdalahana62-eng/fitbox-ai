@@ -69,9 +69,3 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Analysis failed' }, { status: 500 });
   }
 }
-
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
