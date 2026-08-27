@@ -183,7 +183,7 @@ function DayMeals({ day, language, t, onCopy }: any) {
           {t('copyDay')}
           <Copy className="w-4 h-4 ml-1" />
         </Button>
-      </h3>
+      </div>
       <div className="space-y-3">
         {day.meals.map((meal: any, idx: number) => (
           <MealCard key={idx} meal={meal} language={language} t={t} />
