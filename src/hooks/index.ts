@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { UserProfile, NutritionTargets, WorkoutProgram, Language } from '@/types';
+import { UserProfile, NutritionTargets, WorkoutProgram, Locale } from '@/types';
 import { calculateNutrition } from '@/lib/nutrition';
 import { generateProgram } from '@/lib/workouts';
 import { 
@@ -40,7 +40,7 @@ export function useProfile() {
 }
 
 export function useNutrition() {
-  const [nutrition, setNutritionState] = useState<NutritionTargets | null>(null);
+  const [nutrition, setNutritionState] = useState<import('@/types').NutritionTargets | null>(null);
   const [todaysIntake, setTodaysIntake] = useState<{ calories: number; protein: number; carbs: number; fat: number }>({ calories: 0, protein: 0, carbs: 0, fat: 0 });
   const [loading, setLoading] = useState(true);
 
@@ -59,7 +59,7 @@ export function useNutrition() {
 }
 
 export function useProgram() {
-  const [program, setProgramState] = useState<WorkoutProgram | null>(null);
+  const [program, setProgramState] = useState<import('@/types').WorkoutProgram | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -68,7 +68,7 @@ export function useProgram() {
     setLoading(false);
   }, []);
 
-  const updateProgram = useCallback((newProgram: WorkoutProgram) => {
+  const updateProgram = useCallback((newProgram: import('@/types').WorkoutProgram) => {
     saveProgram(newProgram);
     setProgramState(newProgram);
   }, []);
@@ -77,14 +77,14 @@ export function useProgram() {
 }
 
 export function useLanguage() {
-  const [language, setLanguageState] = useState<Language>('en');
+  const [language, setLanguageState] = useState<Locale>('en');
 
   useEffect(() => {
     const lang = getLanguage();
     setLanguageState(lang);
   }, []);
 
-  const changeLanguage = useCallback((lang: Language) => {
+  const changeLanguage = useCallback((lang: Locale) => {
     saveLanguage(lang);
     setLanguageState(lang);
   }, []);

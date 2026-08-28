@@ -1,4 +1,5 @@
 export interface UserProfile {
+  name?: string;
   age: number;
   gender: 'male' | 'female';
   height: number; // cm
@@ -79,6 +80,12 @@ export interface Language {
   name: string;
   nativeName: string;
   dir: 'rtl' | 'ltr';
+}
+
+export type Locale = 'ar' | 'en';
+
+export interface TranslationMap {
+  [key: string]: string | TranslationMap;
 }
 
 export const LANGUAGES: Language[] = [

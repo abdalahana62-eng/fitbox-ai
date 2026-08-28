@@ -1,14 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { TrendingUp, Target, Award, Calendar, ChevronLeft, ChevronRight, Plus, Minus, Scale } from 'lucide-react';
+import { TrendingUp, Target, Award, Calendar, ChevronLeft, ChevronRight, Plus, Minus, Scale, Check, X, Edit, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { cn, formatNumber, formatDate } from '@/lib/utils';
-import { useProfile, useNutrition } from '@/hooks';
-import { translations } from '@/lib/i18n';
+import { useProfile, useNutrition, useLanguage } from '@/hooks';
+import { translations, type Locale } from '@/lib/i18n';
 import { getWeightLogs, saveWeightLog } from '@/lib/storage';
 
 export function Progress() {
@@ -21,7 +21,10 @@ export function Progress() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editWeight, setEditWeight] = useState('');
 
-  const t = (key: string) => translations[language][key as keyof typeof translations.en] || key;
+  const t = (key: string) => {
+    const dict = translations[language as Locale];
+    return dict?.[key as keyof typeof dict] || key;
+  };
 
   useEffect(() => {
     setLogs(getWeightLogs());
@@ -328,50 +331,3 @@ function AchievementBadge({ earned, icon, label, color }: any) {
     </Card>
   );
 }
-
-const translations = {
-  en: {
-    progress: 'Progress',
-    currentWeight: 'Current Weight',
-    startingWeight: 'Starting Weight',
-    goalWeight: 'Goal Weight',
-    progressToGoal: 'Progress to Goal',
-    weightProgress: 'Weight Progress',
-    toGoal: 'to Goal',
-    logWeight: 'Log Weight',
-    tapToEdit: 'Tap to edit',
-    weight: 'Weight',
-    date: 'Date',
-    add: 'Add',
-    noWeightLogs: 'No weight logs yet. Add your first entry!',
-    firstKg: 'First kg',
-    fiveKg: '5 kg Lost',
-    weekConsistency: 'Week Consistency',
-    goalReached: 'Goal Reached!',
-    achievements: 'Achievements',
-    confirmDelete: 'Delete this entry?',
-    kg: 'kg',
-  },
-  ar: {
-    progress: 'التقدم',
-    currentWeight: 'الوزن الحالي',
-    startingWeight: 'الوزن الابتدائي',
-    goalWeight: 'الوزن المستهدف',
-    progressToGoal: 'التقدم للهدف',
-    weightProgress: 'تقدم الوزن',
-    toGoal: 'للهدف',
-    logWeight: 'تسجيل الوزن',
-    tapToEdit: 'اضغط للتعديل',
-    weight: 'الوزن',
-    date: 'التاريخ',
-    add: 'إضافة',
-    noWeightLogs: 'لا يوجد سجلات وزن بعد. أضف أول دخول!',
-    firstKg: 'أول كيلو',
-    fiveKg: '5 كيلو مفقود',
-    weekConsistency: 'استمرارية أسبوع',
-    goalReached: 'تم الوصول للهدف!',
-    achievements: 'الإنجازات',
-    confirmDelete: 'حذف هذا الإدخال؟',
-    kg: 'كجم',
-  },
-};

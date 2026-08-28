@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/Card';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { cn, formatNumber } from '@/lib/utils';
 import { useLanguage, useNutrition } from '@/hooks';
-import { translations } from '@/lib/i18n';
+import { translations, type Locale } from '@/lib/i18n';
 
 export function Scan() {
   const { language } = useLanguage();
@@ -22,7 +22,10 @@ export function Scan() {
   const streamRef = useRef<MediaStream | null>(null);
   const facingMode = useRef<'user' | 'environment'>('environment');
 
-  const t = (key: string) => translations[language][key as keyof typeof translations.en] || key;
+  const t = (key: string) => {
+    const dict = translations[language as Locale];
+    return dict?.[key as keyof typeof dict] || key;
+  };
 
   // Initialize camera
   useEffect(() => {

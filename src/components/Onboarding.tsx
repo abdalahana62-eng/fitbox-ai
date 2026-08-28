@@ -10,9 +10,11 @@ import { RadioGroup } from '@/components/ui/RadioGroup';
 import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/utils';
 import { ACTIVITY_LEVELS, GOALS, LANGUAGES, UserProfile } from '@/types';
-import { saveProfile, calculateNutrition, setCompletedOnboarding, getLanguage } from '@/lib/storage';
+import { saveProfile, setCompletedOnboarding } from '@/lib/storage';
+import { calculateNutrition } from '@/lib/nutrition';
 import { generateProgram } from '@/lib/workouts';
 import { useLanguage } from '@/hooks';
+import { translations, type Locale } from '@/lib/i18n';
 
 const steps = [
   { id: 'details', title: { en: 'Details', ar: 'البيانات' }, icon: User },
@@ -24,7 +26,10 @@ const steps = [
 export function Onboarding() {
   const router = useRouter();
   const { language, changeLanguage } = useLanguage();
-  const t = (key: string) => translations[language][key as keyof typeof translations.en] || key;
+  const t = (key: string) => {
+    const dict = translations[language as Locale];
+    return dict?.[key as keyof typeof dict] || key;
+  };
   const stepTitles = { en: 'Step', ar: 'خطوة' };
   
   const [currentStep, setCurrentStep] = useState(0);
@@ -322,67 +327,4 @@ function ActivityStep({ formData, onChange, t }: any) {
   );
 }
 
-// Translation helpers
-const translations = {
-  en: {
-    welcomeSubtitle: 'Your personal AI trainer in your pocket',
-    enterDetails: 'Enter Your Details',
-    body: 'Body Stats',
-    enterYourBodyStats: 'Enter your body measurements',
-    goal: 'Main Goal',
-    chooseYourMainGoal: 'Choose your main fitness goal',
-    activityLevel: 'Activity Level',
-    howActiveAreYou: 'How active are you on average?',
-    age: 'Age',
-    gender: 'Gender',
-    male: 'Male',
-    female: 'Female',
-    height: 'Height (cm)',
-    weight: 'Current Weight (kg)',
-    goalWeight: 'Goal Weight (kg)',
-    loseFat: 'Lose Fat',
-    buildMuscle: 'Build Muscle',
-    maintain: 'Maintain Weight',
-    sedentary: 'Sedentary (office job)',
-    light: 'Light (1-3 days/week)',
-    moderate: 'Moderate (3-5 days/week)',
-    veryActive: 'Very Active (6-7 days/week)',
-    calculatePlan: 'Calculate My Plan',
-    next: 'Next',
-    back: 'Back',
-    of: 'of',
-    invalidInput: 'Invalid input',
-    Step: 'Step',
-    of: 'of',
-  },
-  ar: {
-    welcomeSubtitle: 'مدربك الذكي الشخصي في جيبك',
-    enterDetails: 'أدخل بياناتك',
-    body: 'قياسات الجسم',
-    enterYourBodyStats: 'أدخل قياسات جسمك',
-    goal: 'الهدف الرئيسي',
-    chooseYourMainGoal: 'اختر هدفك الرياضي الرئيسي',
-    activityLevel: 'مستوى النشاط',
-    howActiveAreYou: 'ما هو مستوى نشاطك المعتاد؟',
-    age: 'العمر',
-    gender: 'الجنس',
-    male: 'ذكر',
-    female: 'أنثى',
-    height: 'الطول (سم)',
-    weight: 'الوزن الحالي (كجم)',
-    goalWeight: 'الوزن المستهدف (كجم)',
-    loseFat: 'إنقاص الدهون',
-    buildMuscle: 'بناء عضلات',
-    maintain: 'الحفاظ على الوزن',
-    sedentary: 'خامل (عمل مكتبي)',
-    light: 'خفيف (1-3 أيام/أسبوع)',
-    moderate: 'متوسط (3-5 أيام/أسبوع)',
-    veryActive: 'نشط جداً (6-7 أيام/أسبوع)',
-    calculatePlan: 'احسب خطتي',
-    next: 'التالي',
-    back: 'رجوع',
-    of: 'من',
-    invalidInput: 'مدخل غير صحيح',
-    Step: 'خطوة',
-  },
-};
+// Translations are imported from '@/lib/i18n'

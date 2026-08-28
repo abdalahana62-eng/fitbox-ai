@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { cn, formatNumber } from '@/lib/utils';
 import { useNutrition, useProfile, useLanguage } from '@/hooks';
-import { translations } from '@/lib/i18n';
+import { translations, type Locale } from '@/lib/i18n';
 
 const mealPlanPrompt = {
   en: `Act as my elite nutrition coach. My daily targets: {calories} calories, Protein: {protein}g, Carbs: {carbs}g, Fat: {fat}g. Goal: {goal}. Create a 7-day meal plan with 4 meals/day (Breakfast, Lunch, Snack, Dinner). Include exact grams and calories per meal. Make it practical, budget-friendly, and varied. Output as JSON with days array containing meals with name, calories, protein, carbs, fat, ingredients, instructions.`,
@@ -22,7 +22,10 @@ export function Nutrition() {
   const [activeDay, setActiveDay] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  const t = (key: string) => translations[language][key as keyof typeof translations.en] || key;
+  const t = (key: string) => {
+    const dict = translations[language as Locale];
+    return dict?.[key as keyof typeof dict] || key;
+  };
 
   const generateMealPlan = async () => {
     if (!nutrition || !profile) return;
@@ -288,42 +291,3 @@ function generateMockPlan(nutrition: any, goal: string, language: string) {
   
   return { days };
 }
-
-const translations = {
-  en: {
-    nutrition: 'Nutrition',
-    dailyTarget: 'Daily Target',
-    kcal: 'kcal',
-    protein: 'Protein',
-    carbs: 'Carbs',
-    fat: 'Fat',
-    generateMealPlan: 'Generate Meal Plan',
-    generating: 'Generating...',
-    aiMealPlanDescription: 'AI will create a 7-day plan matching your exact macros',
-    shoppingList: 'Shopping List',
-    copyDay: 'Copy Day',
-    dayTotal: 'Day Total',
-    completeOnboardingFirst: 'Complete onboarding to see your nutrition plan',
-    goToOnboarding: 'Go to Onboarding',
-    copyDay: 'Copy',
-    calories: 'Calories',
-  },
-  ar: {
-    nutrition: 'التغذية',
-    dailyTarget: 'الهدف اليومي',
-    kcal: 'سعر',
-    protein: 'بروتين',
-    carbs: 'كربوهيدرات',
-    fat: 'دهون',
-    generateMealPlan: 'إنشاء خطة وجبات',
-    generating: 'جاري الإنشاء...',
-    aiMealPlanDescription: 'الذكاء الاصطناعي سيصنع خطة 7 أيام تتطابق مع ماكروك بالضبط',
-    shoppingList: 'قائمة التسوق',
-    copyDay: 'نسخ اليوم',
-    dayTotal: 'إجمالي اليوم',
-    completeOnboardingFirst: 'أكمل التسجيل لرؤية خطة التغذية',
-    goToOnboarding: 'الذهاب للتسجيل',
-    copyDay: 'نسخ',
-    calories: 'سعرات',
-  },
-};

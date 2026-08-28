@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/Card';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { cn, formatNumber, animateCountUp } from '@/lib/utils';
 import { useProfile, useNutrition, useProgram, useLanguage, useOnboarding } from '@/hooks';
-import { translations } from '@/lib/i18n';
+import { translations, type Locale } from '@/lib/i18n';
 
 export function Dashboard() {
   const { profile } = useProfile();
@@ -20,7 +20,10 @@ export function Dashboard() {
 
   if (!completed) return null;
 
-  const t = (key: string) => translations[language][key as keyof typeof translations.en] || key;
+  const t = (key: string) => {
+    const dict = translations[language as Locale];
+    return dict?.[key as keyof typeof dict] || key;
+  };
 
   const calorieProgress = nutrition ? Math.min((todaysIntake.calories / nutrition.calories) * 100, 100) : 0;
   const proteinProgress = nutrition ? Math.min((todaysIntake.protein / nutrition.protein) * 100, 100) : 0;

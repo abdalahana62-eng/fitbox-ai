@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { User, Bell, Moon, Sun, Globe, Shield, Info, Trash2, Download, LogOut, Palette, Smartphone, Zap, Dumbbell, Utensils, Camera, BarChart3, Settings } from 'lucide-react';
+import { User, Bell, Moon, Sun, Globe, Shield, Info, Trash2, Download, LogOut, Palette, Smartphone, Zap, Dumbbell, Utensils, Camera, BarChart3, Settings as SettingsIcon } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
@@ -9,7 +9,7 @@ import { Select } from '@/components/ui/Select';
 import { RadioGroup } from '@/components/ui/RadioGroup';
 import { cn, formatNumber } from '@/lib/utils';
 import { useProfile, useLanguage } from '@/hooks';
-import { translations } from '@/lib/i18n';
+import { translations, type Locale } from '@/lib/i18n';
 import { clearAllData, saveLanguage } from '@/lib/storage';
 import { UserProfile } from '@/types';
 
@@ -20,7 +20,10 @@ export function Settings() {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
-  const t = (key: string) => translations[language][key as keyof typeof translations.en] || key;
+  const t = (key: string) => {
+    const dict = translations[language as Locale];
+    return dict?.[key as keyof typeof dict] || key;
+  };
 
   const tabs = [
     { id: 'profile', label: t('profile'), icon: <User className="w-5 h-5" /> },
